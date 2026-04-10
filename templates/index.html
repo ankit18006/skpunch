@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}S.K Punch — Paper Punching Specialists, Byculla Mumbai{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-grid"></div>
+        <div class="hero-circle c1"></div>
+        <div class="hero-circle c2"></div>
+        <div class="hero-circle c3"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">Mumbai's #1 Paper Punching Service</div>
+        <h1 class="hero-title">
+            Precision Punching.<br>
+            <span class="hero-accent">Perfect Every Time.</span>
+        </h1>
+        <p class="hero-subtitle">
+            S.K Punch delivers professional paper punching services across Mumbai. 
+            From single sheets to bulk orders — accuracy, speed, and quality you can count on.
+        </p>
+        <div class="hero-cta">
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Get Started</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline btn-lg">Get a Quote</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">50K+</div>
+                <div class="stat-label">Sheets Punched</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <div class="stat-num">10+</div>
+                <div class="stat-label">Years Serving</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="punch-card">
+            <div class="punch-card-inner">
+                <div class="punch-icon">⚙️</div>
+                <div class="punch-lines">
+                    <div class="punch-line"></div>
+                    <div class="punch-line short"></div>
+                    <div class="punch-line"></div>
+                    <div class="punch-holes-row">
+                        <div class="punch-hole"></div>
+                        <div class="punch-hole"></div>
+                    </div>
+                    <div class="punch-line"></div>
+                    <div class="punch-line short"></div>
+                </div>
+                <div class="punch-label">Order Processed ✓</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Why S.K Punch</span>
+            <h2 class="section-title">Built on Trust &amp; Craftsmanship</h2>
+            <p class="section-subtitle">Located in the heart of Byculla, we serve businesses, offices, and print shops across Mumbai with unmatched consistency.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Precision Punching</h3>
+                <p>Every hole placed with millimetre accuracy. No misalignments, no damaged sheets — just clean, professional results.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Turnaround</h3>
+                <p>Bulk orders completed same day or next day. We respect your deadlines because we know they matter.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Bulk Capacity</h3>
+                <p>From 100 sheets to 100,000 sheets — our equipment handles high volumes without compromising quality.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Trusted by Businesses</h3>
+                <p>Hundreds of satisfied clients across Mumbai — from small offices to large publishing houses trust S.K Punch.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES OVERVIEW -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header light">
+            <span class="section-tag">Our Services</span>
+            <h2 class="section-title">What We Do Best</h2>
+        </div>
+        <div class="services-row">
+            <div class="service-item">
+                <div class="service-num">01</div>
+                <h3>2-Hole Punching</h3>
+                <p>Standard 2-hole punch for binders and files. Available for A4, A3, Letter and custom sizes.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-num">02</div>
+                <h3>4-Hole Punching</h3>
+                <p>European-style 4-hole punch for ring binders. Perfect alignment guaranteed on every sheet.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-num">03</div>
+                <h3>Custom Punching</h3>
+                <p>Non-standard hole patterns, custom spacing, and special dimensions available on request.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-num">04</div>
+                <h3>Bulk Processing</h3>
+                <p>High-volume orders with consistent quality across every single sheet, every single time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">How It Works</span>
+            <h2 class="section-title">Simple, Fast, Reliable</h2>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-circle">1</div>
+                <h3>Place Your Order</h3>
+                <p>Register online or call us directly with your paper punching requirements.</p>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step">
+                <div class="step-circle">2</div>
+                <h3>We Process</h3>
+                <p>Our team processes your order with precision machinery and quality checks.</p>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step">
+                <div class="step-circle">3</div>
+                <h3>Ready for Pickup</h3>
+                <p>Your order is ready — collect from our Byculla workshop or arrange delivery.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Ready to Place Your Order?</h2>
+            <p>Create your account and manage your paper punching orders online — track status, view history, and more.</p>
+            <div class="cta-buttons">
+                <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Create Account</a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-white btn-lg">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

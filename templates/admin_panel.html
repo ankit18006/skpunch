@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Internal Admin Panel — S.K Punch{% endblock %}
+
+{% block extra_css %}
+<style>
+.admin-wrap { background: #0f0f0f; min-height: calc(100vh - 80px); padding: 2rem 0 4rem; color: #e5e5e5; }
+.admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; }
+.admin-title { font-family:'Playfair Display',serif; font-size:1.8rem; color:#fff; }
+.admin-subtitle { color:#888; font-size:0.9rem; margin-top:0.3rem; }
+.admin-tag { background:#b48c50; color:#fff; font-size:0.7rem; padding:0.2rem 0.6rem; border-radius:3px; font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+.admin-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-bottom:2rem; }
+.admin-stat { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:10px; padding:1.2rem; }
+.admin-stat .asn { font-size:2rem; font-weight:700; color:#b48c50; font-family:'Playfair Display',serif; }
+.admin-stat .asl { font-size:0.8rem; color:#888; margin-top:0.2rem; }
+.admin-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem; }
+.admin-card { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:10px; padding:1.5rem; }
+.admin-card h3 { color:#fff; font-size:1rem; margin-bottom:1rem; font-family:'DM Sans',sans-serif; }
+.admin-table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+.admin-table th { text-align:left; padding:0.6rem 0.8rem; color:#888; border-bottom:1px solid #2a2a2a; font-weight:500; }
+.admin-table td { padding:0.7rem 0.8rem; border-bottom:1px solid #1e1e1e; color:#ccc; }
+.admin-table tr:last-child td { border-bottom:none; }
+.admin-table tr:hover td { background:rgba(180,140,80,0.05); }
+.status-form { display:flex; gap:0.4rem; align-items:center; }
+.status-form select { background:#2a2a2a; border:1px solid #333; color:#ccc; padding:0.3rem 0.5rem; border-radius:4px; font-size:0.8rem; }
+.status-form button { background:#b48c50; color:#fff; border:none; padding:0.3rem 0.7rem; border-radius:4px; cursor:pointer; font-size:0.8rem; }
+.msg-unread { color:#b48c50; font-weight:600; }
+.mark-read-btn { background:#2a2a2a; color:#888; border:1px solid #333; padding:0.25rem 0.6rem; border-radius:4px; cursor:pointer; font-size:0.75rem; }
+.mark-read-btn:hover { color:#ccc; }
+.admin-chart-row { display:grid; grid-template-columns:2fr 1fr; gap:1.5rem; margin-bottom:2rem; }
+.admin-users-list { margin-top:0.5rem; }
+.admin-user-row { display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid #2a2a2a; font-size:0.85rem; }
+.admin-user-row:last-child { border:none; }
+.aur-name { color:#ddd; }
+.aur-meta { color:#666; font-size:0.75rem; }
+@media(max-width:768px){ .admin-grid,.admin-chart-row { grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrap">
+<div class="container">
+
+    <div class="admin-header">
+        <div>
+            <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.3rem;">
+                <h1 class="admin-title">Internal Admin Panel</h1>
+                <span class="admin-tag">Staff Only</span>
+            </div>
+            <p class="admin-subtitle">S.K Punch — Full system overview. Accessible via direct URL only.</p>
+        </div>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline" style="color:#888;border-color:#333;">← My Dashboard</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-stats">
+        <div class="admin-stat">
+            <div class="asn">{{ total_orders }}</div>
+            <div class="asl">Total Orders</div>
+        </div>
+        <div class="admin-stat">
+            <div class="asn">{{ total_users }}</div>
+            <div class="asl">Registered Users</div>
+        </div>
+        <div class="admin-stat">
+            <div class="asn">₹{{ total_revenue|floatformat:0 }}</div>
+            <div class="asl">Total Revenue</div>
+        </div>
+        <div class="admin-stat">
+            <div class="asn">{{ status_counts.pending }}</div>
+            <div class="asl">Pending Orders</div>
+        </div>
+        <div class="admin-stat">
+            <div class="asn">{{ status_counts.completed }}</div>
+            <div class="asl">Completed</div>
+        </div>
+        <div class="admin-stat">
+            <div class="asn">{{ unread_messages }}</div>
+            <div class="asl">Unread Messages</div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="admin-chart-row">
+        <div class="admin-card">
+            <h3>Revenue — Last 6 Months (₹)</h3>
+            <canvas id="revenueChart" height="90"></canvas>
+        </div>
+        <div class="admin-card">
+            <h3>Order Status Split</h3>
+            <canvas id="adminStatusChart" height="180"></canvas>
+        </div>
+    </div>
+
+    <!-- Orders + Messages -->
+    <div class="admin-grid">
+        <div class="admin-card">
+            <h3>Recent Orders (All Users)</h3>
+            <div style="overflow-x:auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>User</th>
+                            <th>Client</th>
+                            <th>Qty</th>
+                            <th>₹</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.order_number }}</td>
+                            <td>{{ order.user.username }}</td>
+                            <td>{{ order.client_name|truncatechars:16 }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td>{{ order.price|floatformat:0 }}</td>
+                            <td>
+                                <form method="post" action="{% url 'admin_mark_order' order.pk %}" class="status-form">
+                                    {% csrf_token %}
+                                    <select name="status">
+                                        {% for val, label in order.STATUS_CHOICES %}
+                                        <option value="{{ val }}" {% if order.status == val %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit">✓</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" style="color:#555;text-align:center;padding:2rem;">No orders yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>Contact Messages</h3>
+            {% for msg in recent_messages %}
+            <div style="border-bottom:1px solid #2a2a2a;padding:0.8rem 0;">
+                <div style="display:flex;justify-content:space-between;align-items:start;">
+                    <div>
+                        <div class="{% if not msg.is_read %}msg-unread{% endif %}">{{ msg.name }}</div>
+                        <div style="font-size:0.75rem;color:#666;">{{ msg.email }}</div>
+                        <div style="font-size:0.8rem;color:#aaa;margin-top:0.3rem;">{{ msg.subject|truncatechars:40 }}</div>
+                        <div style="font-size:0.75rem;color:#555;margin-top:0.2rem;">{{ msg.message|truncatechars:60 }}</div>
+                    </div>
+                    {% if not msg.is_read %}
+                    <form method="post" action="{% url 'admin_read_message' msg.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="mark-read-btn">Mark Read</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p style="color:#555;text-align:center;padding:2rem 0;">No messages yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Users List -->
+    <div class="admin-card">
+        <h3>All Registered Users ({{ total_users }})</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;">
+            {% for u in all_users %}
+            <div class="admin-user-row">
+                <div>
+                    <div class="aur-name">{{ u.get_full_name|default:u.username }}</div>
+                    <div class="aur-meta">@{{ u.username }} · {{ u.email }}</div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-size:0.75rem;color:{% if u.is_staff %}#b48c50{% else %}#555{% endif %};">
+                        {% if u.is_staff %}Staff{% else %}User{% endif %}
+                    </div>
+                    <div class="aur-meta">Joined {{ u.date_joined|date:"d M Y" }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+Chart.defaults.color = '#666';
+Chart.defaults.borderColor = '#2a2a2a';
+
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: {{ chart_labels|safe }},
+        datasets: [{
+            label: 'Revenue (₹)',
+            data: {{ revenue_data|safe }},
+            borderColor: '#b48c50',
+            backgroundColor: 'rgba(180,140,80,0.1)',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true,
+            pointBackgroundColor: '#b48c50',
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, grid: { color: '#1e1e1e' } },
+            x: { grid: { display: false } }
+        }
+    }
+});
+
+new Chart(document.getElementById('adminStatusChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Pending','In Progress','Completed','Cancelled'],
+        datasets: [{
+            data: {{ status_data|safe }},
+            backgroundColor: ['#f59e0b','#3b82f6','#10b981','#ef4444'],
+            borderWidth: 0,
+        }]
+    },
+    options: {
+        responsive: true,
+        cutout: '65%',
+        plugins: { legend: { position:'bottom', labels:{ padding:12, font:{size:11} } } }
+    }
+});
+</script>
+{% endblock %}

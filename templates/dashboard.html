@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard — S.K Punch{% endblock %}
+
+{% block extra_css %}
+<style>
+.dashboard-wrap { background: #f8f7f4; min-height: calc(100vh - 80px); padding: 2rem 0 4rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrap">
+<div class="container">
+
+    <!-- Dashboard Header -->
+    <div class="dash-header">
+        <div>
+            <h1 class="dash-title">My Dashboard</h1>
+            <p class="dash-sub">Welcome back, <strong>{{ user.first_name|default:user.username }}</strong> — here's your order overview.</p>
+        </div>
+        <a href="{% url 'create_order' %}" class="btn btn-primary">+ New Order</a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-total">
+            <div class="sc-icon">📋</div>
+            <div class="sc-info">
+                <div class="sc-num">{{ total_orders }}</div>
+                <div class="sc-label">Total Orders</div>
+            </div>
+        </div>
+        <div class="stat-card stat-pending">
+            <div class="sc-icon">⏳</div>
+            <div class="sc-info">
+                <div class="sc-num">{{ pending }}</div>
+                <div class="sc-label">Pending</div>
+            </div>
+        </div>
+        <div class="stat-card stat-progress">
+            <div class="sc-icon">⚙️</div>
+            <div class="sc-info">
+                <div class="sc-num">{{ in_progress }}</div>
+                <div class="sc-label">In Progress</div>
+            </div>
+        </div>
+        <div class="stat-card stat-done">
+            <div class="sc-icon">✅</div>
+            <div class="sc-info">
+                <div class="sc-num">{{ completed }}</div>
+                <div class="sc-label">Completed</div>
+            </div>
+        </div>
+        <div class="stat-card stat-revenue">
+            <div class="sc-icon">💰</div>
+            <div class="sc-info">
+                <div class="sc-num">₹{{ total_spent|floatformat:0 }}</div>
+                <div class="sc-label">Total Value</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <h3>Orders — Last 6 Months</h3>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="ordersChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <h3>Order Status Breakdown</h3>
+            </div>
+            <div class="chart-wrap doughnut-wrap">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="table-card">
+        <div class="table-card-header">
+            <h3>Recent Orders</h3>
+            <a href="{% url 'order_list' %}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        {% if recent_orders %}
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order No.</th>
+                        <th>Client</th>
+                        <th>Paper</th>
+                        <th>Qty (sheets)</th>
+                        <th>Holes</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td><strong>#{{ order.order_number }}</strong></td>
+                        <td>{{ order.client_name }}</td>
+                        <td>{{ order.get_paper_type_display }}</td>
+                        <td>{{ order.quantity|floatformat:0 }}</td>
+                        <td>{{ order.punch_holes }}-hole</td>
+                        <td>₹{{ order.price|floatformat:2 }}</td>
+                        <td><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+                        <td class="action-btns">
+                            {% if order.status != 'completed' %}
+                            <a href="{% url 'edit_order' order.pk %}" class="btn btn-xs btn-outline">Edit</a>
+                            <a href="{% url 'delete_order' order.pk %}" class="btn btn-xs btn-danger">Del</a>
+                            {% else %}
+                            <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No orders yet</h3>
+            <p>Create your first paper punching order to get started.</p>
+            <a href="{% url 'create_order' %}" class="btn btn-primary">+ Create Order</a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const labels = {{ chart_labels|safe }};
+const data   = {{ chart_data|safe }};
+
+// Line Chart
+new Chart(document.getElementById('ordersChart'), {
+    type: 'bar',
+    data: {
+        labels,
+        datasets: [{
+            label: 'Orders',
+            data,
+            backgroundColor: 'rgba(180, 140, 80, 0.2)',
+            borderColor: '#b48c50',
+            borderWidth: 2,
+            borderRadius: 6,
+            fill: true,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } },
+            x: { grid: { display: false } }
+        }
+    }
+});
+
+// Doughnut Chart
+new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Pending', 'In Progress', 'Completed', 'Cancelled'],
+        datasets: [{
+            data: [{{ pending }}, {{ in_progress }}, {{ completed }}, {{ cancelled }}],
+            backgroundColor: ['#f59e0b', '#3b82f6', '#10b981', '#ef4444'],
+            borderWidth: 0,
+            hoverOffset: 8,
+        }]
+    },
+    options: {
+        responsive: true,
+        cutout: '65%',
+        plugins: {
+            legend: { position: 'bottom', labels: { padding: 16, font: { size: 13 } } }
+        }
+    }
+});
+</script>
+{% endblock %}

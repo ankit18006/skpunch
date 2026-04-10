@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About S.K Punch — Our Story, Byculla Mumbai{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container">
+        <div class="page-hero-content">
+            <span class="section-tag">About Us</span>
+            <h1>Our Story</h1>
+            <p>A family-run business built on precision, trust, and hard work — right from the heart of Byculla.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <span class="section-tag">Who We Are</span>
+                <h2>S.K Punch — Mumbai's Paper Punching Experts</h2>
+                <p>Established in Byculla, Mumbai, S.K Punch has been serving businesses, print shops, offices, and publishers across the city with professional paper punching services. Located at D.P Wadi, Ghodapdev, our workshop is equipped with high-capacity punching machinery to handle orders of any size.</p>
+                <p>We specialize in 2-hole and 4-hole punching across all standard paper formats — A4, A3, Letter, Legal — as well as custom formats. Whether you need 100 sheets or 100,000 sheets punched, we deliver with the same level of precision and care.</p>
+                <p>Our commitment is simple: <strong>accurate holes, clean cuts, on-time delivery.</strong> That's what keeps our clients coming back.</p>
+            </div>
+            <div class="about-visual">
+                <div class="about-card-stack">
+                    <div class="about-stat-card card-1">
+                        <div class="asc-num">10+</div>
+                        <div class="asc-label">Years in Business</div>
+                    </div>
+                    <div class="about-stat-card card-2">
+                        <div class="asc-num">500+</div>
+                        <div class="asc-label">Regular Clients</div>
+                    </div>
+                    <div class="about-stat-card card-3">
+                        <div class="asc-num">50K+</div>
+                        <div class="asc-label">Sheets Per Month</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header light">
+            <span class="section-tag">Our Values</span>
+            <h2 class="section-title">What Drives Us</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🏆</div>
+                <h3>Quality First</h3>
+                <p>We never compromise on the quality of our work. Every order is checked before it leaves our workshop.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">⏰</div>
+                <h3>Punctuality</h3>
+                <p>Your deadlines are our deadlines. We work hard to ensure every order is delivered on time, every time.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">💰</div>
+                <h3>Honest Pricing</h3>
+                <p>Transparent, fair pricing with no hidden charges. What we quote is what you pay.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🌟</div>
+                <h3>Customer Trust</h3>
+                <p>We've built long-term relationships with our clients through consistency and reliability.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <div class="location-block">
+            <div class="location-info">
+                <span class="section-tag">Find Us</span>
+                <h2>Visit Our Workshop</h2>
+                <div class="location-details">
+                    <div class="location-item">
+                        <span class="loc-icon">📍</span>
+                        <div>
+                            <strong>Address</strong>
+                            <p>D.P Wadi, Ghodapdev, Byculla<br>Mumbai 400033, Maharashtra</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <span class="loc-icon">⏰</span>
+                        <div>
+                            <strong>Working Hours</strong>
+                            <p>Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <span class="loc-icon">📞</span>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <span class="loc-icon">✉️</span>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@skpunch.com</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'contact' %}" class="btn btn-primary">Get in Touch</a>
+            </div>
+            <div class="location-map-placeholder">
+                <div class="map-box">
+                    <div class="map-pin">📍</div>
+                    <p><strong>S.K Punch</strong></p>
+                    <p>Byculla, Mumbai</p>
+                    <p style="font-size:0.8rem;color:#888;">D.P Wadi, Ghodapdev</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

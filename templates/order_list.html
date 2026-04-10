@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}All Orders — S.K Punch{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrap">
+<div class="container">
+
+    <div class="dash-header">
+        <div>
+            <h1 class="dash-title">My Orders</h1>
+            <p class="dash-sub">All your paper punching orders in one place.</p>
+        </div>
+        <a href="{% url 'create_order' %}" class="btn btn-primary">+ New Order</a>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+        <a href="{% url 'order_list' %}" class="filter-btn {% if not status_filter %}active{% endif %}">All</a>
+        <a href="?status=pending" class="filter-btn {% if status_filter == 'pending' %}active{% endif %}">Pending</a>
+        <a href="?status=in_progress" class="filter-btn {% if status_filter == 'in_progress' %}active{% endif %}">In Progress</a>
+        <a href="?status=completed" class="filter-btn {% if status_filter == 'completed' %}active{% endif %}">Completed</a>
+        <a href="?status=cancelled" class="filter-btn {% if status_filter == 'cancelled' %}active{% endif %}">Cancelled</a>
+    </div>
+
+    <div class="table-card">
+        {% if orders %}
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order No.</th>
+                        <th>Client Name</th>
+                        <th>Paper Type</th>
+                        <th>Qty</th>
+                        <th>Holes</th>
+                        <th>Price</th>
+                        <th>Delivery Date</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td><strong>#{{ order.order_number }}</strong></td>
+                        <td>{{ order.client_name }}</td>
+                        <td>{{ order.get_paper_type_display }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td>{{ order.punch_holes }}-hole</td>
+                        <td>₹{{ order.price|floatformat:2 }}</td>
+                        <td>{{ order.delivery_date|date:"d M Y"|default:"—" }}</td>
+                        <td><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+                        <td class="action-btns">
+                            {% if order.status != 'completed' and order.status != 'cancelled' %}
+                            <a href="{% url 'edit_order' order.pk %}" class="btn btn-xs btn-outline">Edit</a>
+                            <a href="{% url 'delete_order' order.pk %}" class="btn btn-xs btn-danger">Delete</a>
+                            {% else %}
+                            <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No orders found</h3>
+            <p>{% if status_filter %}No orders with status "{{ status_filter }}".{% else %}You haven't placed any orders yet.{% endif %}</p>
+            <a href="{% url 'create_order' %}" class="btn btn-primary">+ Create Order</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top:1rem;">
+        <a href="{% url 'dashboard' %}" class="btn btn-outline">← Back to Dashboard</a>
+    </div>
+</div>
+</div>
+{% endblock %}

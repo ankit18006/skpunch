@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact S.K Punch — Mumbai{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container">
+        <div class="page-hero-content">
+            <span class="section-tag">Get in Touch</span>
+            <h1>Contact Us</h1>
+            <p>Have a question or need a quote? We'd love to hear from you. Reach out and we'll respond within 24 hours.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="container">
+        <div class="contact-grid">
+
+            <!-- Contact Info -->
+            <div class="contact-info-panel">
+                <h2>Let's Talk</h2>
+                <p>Whether it's a small batch or a large bulk order, we're here to help. Reach out through any of these channels.</p>
+
+                <div class="contact-info-items">
+                    <div class="ci-item">
+                        <div class="ci-icon">📍</div>
+                        <div>
+                            <strong>Our Workshop</strong>
+                            <p>D.P Wadi, Ghodapdev, Byculla<br>Mumbai 400033, Maharashtra</p>
+                        </div>
+                    </div>
+                    <div class="ci-item">
+                        <div class="ci-icon">📞</div>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="ci-item">
+                        <div class="ci-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@skpunch.com</p>
+                        </div>
+                    </div>
+                    <div class="ci-item">
+                        <div class="ci-icon">⏰</div>
+                        <div>
+                            <strong>Working Hours</strong>
+                            <p>Mon–Sat: 9:00 AM – 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-panel">
+                <h2>Send a Message</h2>
+                <form method="post" class="contact-form" novalidate>
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.name.id_for_label }}">Full Name *</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="field-error">{{ form.name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.email.id_for_label }}">Email Address *</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <div class="field-error">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                            <div class="field-error">{{ form.phone.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.subject.id_for_label }}">Subject *</label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                            <div class="field-error">{{ form.subject.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.message.id_for_label }}">Message *</label>
+                        {{ form.message }}
+                        {% if form.message.errors %}
+                        <div class="field-error">{{ form.message.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

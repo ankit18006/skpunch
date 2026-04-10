@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login — S.K Punch{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo"><span class="logo-sk">S.K</span><span class="logo-punch">Punch</span></div>
+                <h1>Welcome Back</h1>
+                <p>Sign in to manage your paper punching orders</p>
+            </div>
+            <form method="post" class="auth-form" novalidate>
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" placeholder="Enter your username" required
+                           value="{{ request.POST.username|default:'' }}">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+            </div>
+        </div>
+        <div class="auth-side">
+            <div class="auth-side-content">
+                <h2>Manage Your Orders Online</h2>
+                <ul class="auth-side-list">
+                    <li>📋 Create and track punch orders</li>
+                    <li>✏️ Edit order details anytime</li>
+                    <li>📊 View order history and status</li>
+                    <li>🔔 Get real-time order updates</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
